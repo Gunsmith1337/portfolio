@@ -3,19 +3,51 @@ $primary-color: #3a3f58;
 $background-color: #f7f8fa;
 $text-color: #333;
 
+$accent-purple: #6a4c93;
+$accent-blue:   #1d6fa5;
+$accent-green:  #3d7a2e;
+$accent-orange: #b35a1f;
+$accent-gray:   #5a6b6e;
+$accent-cyan:   #1a7f8f;
+$accent-red:    #b03a3a;
+
 // Set theme colors based on the color_scheme variable
 @if $color_scheme == 'dark' {
   $primary-color: #333;
   $background-color: #000;
   $text-color: #fff;
+
+  $accent-purple: #c792ea;
+  $accent-blue:   #82aaff;
+  $accent-green:  #c3e88d;
+  $accent-orange: #f78c6c;
+  $accent-gray:   #5c6370;
+  $accent-cyan:   #89ddff;
+  $accent-red:    #ff5370
 } @else if $color_scheme == 'aqua' {
   $primary-color: #598392;
   $background-color: #eff6e0;
   $text-color: #01161e;
+
+  $accent-purple: #6a4c93;
+  $accent-blue:   #1d6fa5;
+  $accent-green:  #3d7a2e;
+  $accent-orange: #b35a1f;
+  $accent-gray:   #5a6b6e;
+  $accent-cyan:   #1a7f8f;
+  $accent-red:    #b03a3a;
 } @else if $color_scheme == 'desert' {
   $primary-color: #925959;
   $background-color: #f6f1e0;
   $text-color: #1e0101;
+
+  $accent-purple: #7a4a7a;
+  $accent-blue:   #3d5a80;
+  $accent-green:  #5a7d3a;
+  $accent-orange: #b8621b;
+  $accent-gray:   #6b5a52;
+  $accent-cyan:   #2d7a7a;
+  $accent-red:    #a83232;
 }
 
 
@@ -198,4 +230,11 @@ footer {
   transform: translateX(-4px);
 }
 
-
+// Custom colors for changing text to different colors!
+.text-purple  { color: $accent-purple; }
+.text-blue    { color: $accent-blue; }
+.text-green   { color: $accent-green; }
+.text-orange  { color: $accent-orange; }
+.text-gray    { color: $accent-gray; }
+.text-cyan    { color: $accent-cyan; }
+.text-red     { color: $accent-red; }
