@@ -17,7 +17,7 @@ baseurl                  : "/portfolio/" # Set this to your repo name
 
 # Theme and Style
 theme: jekyll-theme-minimal
-color_scheme: light # light/default, dark, or aqua
+color_scheme: yolk # light/default, dark, desert, aqua, or yolk
 
 sass:
   style: compressed

@@ -9,7 +9,7 @@ In 2026, I was assigned a thermodynamics problem regarding the performance of a 
 
 To start, I was given the values of the refrigerator when working with R-134a. I was also given a copy of the R-1234yf tables found in the 2025 ASHRAE Handbook—Fundamentals (SI Edition) (user-provided spreadsheet). 
 I was also provided this diagram:
-<img src="{{ "/assets/26refrigerator/given_diagram.svg" | relative_url }}" width="500">  
+<img src="{{ "/assets/26refrigerator/given_diagram.svg" | relative_url }}" width="500">{: .diagram}  
 with the refrigerant following the sequence $1 \to 2 \to 3 \to 4 \to 1$.
 
 This problem also came with multiple assumptions:
@@ -41,7 +41,24 @@ Since the expansion valve is isenthalpic, we also end up with (**B.3**{: .text-c
 
 For state 2, we must use the isentropic efficiency of $\eta_c = 0.75$. First, we find the isentropic enthalpy,(**B.4**{: .text-cyan}) $h_{2s}$, by setting $s_{2s} = s_1 = 1.5987 \frac{\text{kJ}}{\text{kgK}}$. $P_{2s} = P_2$, so we take $h_f\left(50^\circ C\right) = 269.8500 \frac{\text{kJ}}{\text{kg}}, h_g\left(50^\circ C\right) = 391.9800 \frac{\text{kJ}}{\text{kg}}$ and $s_f\left(50^\circ C\right) = 1.2312 \frac{\text{kJ}}{\text{kgK}}, s_g\left(50^\circ C\right) = 1.6092 \frac{\text{kJ}}{\text{kgK}}$. Using linear interpolation, we find that $h_{2s}=\frac{h_{g}\left(50^\circ C\right)-h_{f}\left(50^\circ C\right)}{s_{g}\left(50^\circ C\right)-s_{f}\left(50^\circ C\right)}\left(s_{2s}-s_{f}\left(50^\circ C\right)\right)+h_{f}\left(50^\circ C\right)$
 $=\frac{\left(391.9800\right)-\left(269.8500\right)}{\left(1.6092\right)-\left(1.2312\right)}\left(s_{2s}-\left(1.2312\right)\right)+\left(269.8500\right)=388.5875\frac{\text{kJ}}{\text{kg}}$.
-The isentropic efficiency of the compressor $\eta_c = 0.75 = \frac{h_{2s}-h_{1}}{h_{2}-h_{1}}$, so (**B.5**{: .text-cyan}) $h_{2}=h_{1}+\frac{h_{2s}-h_{1}}{\eta_{c}} =\left(366.52\right)+\frac{\left(388.5875\right)-\left(366.52\right)}{\left(0.75\right)} = 395.943333333 \approx 395.94 \frac{\text{kJ}}{\text{kg}}$.
+The isentropic efficiency of the compressor $\eta_c = 0.75 = \frac{h_{2s}-h_{1}}{h_{2}-h_{1}}$, so (**B.5**{: .text-cyan}) $h_{2}=h_{1}+\frac{h_{2s}-h_{1}}{\eta_{c}} =\left(366.52\right)+\frac{\left(388.5875\right)-\left(366.52\right)}{\left(0.75\right)} = 395.943333333 \approx 395.94 \frac{\text{kJ}}{\text{kg}}$
 
+Now that we have the enthalpies at each state, we can calculate the performance of the system. The refrigeration effect, or our specific heat removed from the evaporator is (**C.1**{: .text-cyan}) $q_e = h_1 - h_4 = =\left(366.52\right)-\left(296.85\right)=69.67 \frac{\text{kJ}}{\text{kg}}$. Then, we can find our (**C.2**{: .text-cyan}) mass flow rate with $\dot{m}=\frac{ \dot{Q}\_e}{q_{e}}=\frac{\left(6.5\right)}{\left(69.67\right)}=0.0932969714368\approx0.0933 \frac{\text{kg}}{\text{s}}$. Next, we can find our power input for the compressor using (**C.3**{: .text-cyan}) $\dot{W}\_c = \dot{m}w_c = \dot{m}\left(h_{2}-h_{1}\right) = \left(0.0933\right)\left(\left(395.94\right)-\left(366.52\right)\right) = 2.745 \text{kW}$.
+
+With both $\dot{Q}\_e$ and $\dot{W}\_e$, we can now take our (**C.4**{: .text-cyan}) coefficient of performance, $\beta = \frac{\dot{Q}\_e}{\dot{W}\_e}=\frac{\left(6.5\right)}{\left(2.745\right)}=2.368$.
+
+Our condensor has a (**C.5**{: .text-cyan}) heat rejection rate of $\dot{Q}\_{c}=\dot{Q}\_{e}+\dot{W}\_{c} = \left(6.5\right)+\left(2.745\right) = 9.245 \text{kW}$.
+
+The (**C.6**{: .text-cyan}) inlet volumetric flow rate of the compressor is $\dot{V}\_1 = \dot{m}v_1 = \left(0.0933\right)\left(0.0482\right)=0.004497 \frac{\text{m}^3}{s}$.
+
+With all of our state values and system performances calculated, we can compare them with the R-134a values:
+* (**D.1**{: .text-cyan}) $\frac{\left\|m_{r134a}-m_{r1234yf}\right\|}{mr_{134a}}=\frac{\left\|\left(0.05031\right)-\left(0.0933\right)\right\|}{\left(0.05031\right)}=0.8545=85.45\%$ increase in refrigerant mass flow rate.
+* (**D.2**{: .text-cyan}) $\frac{\left\|V_{r134a}-V_{r1234yf}\right\|}{Vr_{134a}}=\frac{\|\left(10.19\right)-\left(0.004497\right)\left(3600\right)\|}{\left(10.19\right)}=\frac{\|\left(10.19\right)-\left(16.1892\right)\|}{\left(10.19\right)}=0.5887$$=58.87\%$ increase in volumetric flow rate.
+* (**D.3**{: .text-cyan}) 
+* (**D.4**{: .text-cyan}) 
+* (**D.5**{: .text-cyan}) 
+* (**D.6**{: .text-cyan}) 
+* (**D.7**{: .text-cyan}) 
+(**D.8**{: .text-cyan}) 
 
 
