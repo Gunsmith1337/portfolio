@@ -13,7 +13,7 @@ title_separator          : "-"
 subtitle                 : Orange Shirt Engineer # site tagline that appears below site title in masthead
 name                     : Owen Dong
 description              : Owen Dong - Projects and CV 
-baseurl                  : "/sp26-portfolio-Gunsmith1337/" # Set this to your repo name 
+baseurl                  : "/portfolio/" # Set this to your repo name 
 
 # Theme and Style
 theme: jekyll-theme-minimal
